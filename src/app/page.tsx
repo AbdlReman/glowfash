@@ -6,6 +6,14 @@ import CTA from "@/components/sections/cta";
 import Blog from "@/components/sections/blog";
 import ServicesValue from "@/components/sections/services-value";
 import WhyUs from "@/components/sections/why-us";
+import { createPageMetadata } from "@/lib/seo";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+
+export const metadata = createPageMetadata({
+  absoluteTitle: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
 
 export default function Home() {
   return (

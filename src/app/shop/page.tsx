@@ -1,9 +1,16 @@
-"use client";
-
 import React, { Suspense } from "react";
 import PageHeader from "@/components/sections/page-header";
 import ShopCatalog from "@/components/sections/shop-catalog";
 import ServicesValue from "@/components/sections/services-value";
+import JsonLd from "@/components/seo/json-ld";
+import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "Shop Jewelry",
+  description:
+    "Browse Glowfash jewelry: rings, earrings, necklaces, bracelets, and charms in gold, pearls, and diamond styles.",
+  path: "/shop",
+});
 
 function ShopView() {
   return (
@@ -19,8 +26,11 @@ function ShopView() {
 
 export default function ShopPage() {
   return (
-    <Suspense fallback={null}>
-      <ShopView />
-    </Suspense>
+    <>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Shop", path: "/shop" }])} />
+      <Suspense fallback={null}>
+        <ShopView />
+      </Suspense>
+    </>
   );
 }

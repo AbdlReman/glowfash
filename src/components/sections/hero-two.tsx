@@ -22,7 +22,7 @@ export default function Hero2({ className, wrapperClassName }: Hero2Props) {
     <header className={cn("relative overflow-hidden flex flex-col", className)}>
       <Carousel className="w-full relative" effect="fade" autoplay={false} opts={{ loop: true, align: "start", }}>
         <CarouselContent className="ml-0 h-full">
-          {HERO_SLIDES.map((slide) => (
+          {HERO_SLIDES.map((slide, index) => (
             <CarouselItem key={slide.id} className="pl-0">
               <div className="relative flex items-center pt-(--menubar-height) h-full">
                 <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none bg-darker">
@@ -36,9 +36,15 @@ export default function Hero2({ className, wrapperClassName }: Hero2Props) {
                         <p className="font-cursive text-primary-lighter text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.17] mb-3 font-normal transition-all duration-700 ease-out transform translate-y-6 opacity-0 group-data-active/slide:translate-y-0 group-data-active/slide:opacity-100 group-data-active/slide:delay-100">
                           {slide.subtitle}
                         </p>
-                        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[6.25rem] leading-[1.12] font-bold text-white tracking-wide uppercase mb-4 transition-all duration-700 ease-out transform translate-y-8 opacity-0 group-data-active/slide:translate-y-0 group-data-active/slide:opacity-100 group-data-active/slide:delay-200">
-                          {slide.title}
-                        </h1>
+                        {index === 0 ? (
+                          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[6.25rem] leading-[1.12] font-bold text-white tracking-wide uppercase mb-4 transition-all duration-700 ease-out transform translate-y-8 opacity-0 group-data-active/slide:translate-y-0 group-data-active/slide:opacity-100 group-data-active/slide:delay-200">
+                            {slide.title}
+                          </h1>
+                        ) : (
+                          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-[6.25rem] leading-[1.12] font-bold text-white tracking-wide uppercase mb-4 transition-all duration-700 ease-out transform translate-y-8 opacity-0 group-data-active/slide:translate-y-0 group-data-active/slide:opacity-100 group-data-active/slide:delay-200">
+                            {slide.title}
+                          </h2>
+                        )}
                         <p className="text-white text-base sm:text-lg md:text-xl leading-relaxed mb-6 sm:mb-8 lg:mb-12.5 transition-all duration-700 ease-out transform translate-y-8 opacity-0 group-data-active/slide:translate-y-0 group-data-active/slide:opacity-100 group-data-active/slide:delay-300">
                           {slide.description}
                         </p>

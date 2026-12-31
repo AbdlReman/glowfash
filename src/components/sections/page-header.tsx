@@ -53,7 +53,7 @@ export default function PageHeader({ heading, smallerHeading = false, breadcrumb
                     ))}
                   </BreadcrumbList>
                 </Breadcrumb>
-                <h2 className={cn("text-3xl font-bold text-white md:text-4xl lg:text-5xl xl:text-6xl leading-[1.1] text-pretty", smallerHeading ? "" : "2xl:text-[5rem]")}>{heading}</h2>
+                <h1 className={cn("text-3xl font-bold text-white md:text-4xl lg:text-5xl xl:text-6xl leading-[1.1] text-pretty", smallerHeading ? "" : "2xl:text-[5rem]")}>{heading}</h1>
               </ScrollReveal>
             </div>
           </div>
