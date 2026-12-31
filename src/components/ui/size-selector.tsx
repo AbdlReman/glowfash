@@ -23,7 +23,7 @@ export function SizeSelector({
   const unavailableSet = new Set(unavailable);
 
   return (
-    <div role="radiogroup" aria-label="Size" className={cn("flex items-center gap-2", className)}>
+    <div role="radiogroup" aria-label="Size" className={cn("flex flex-wrap items-center gap-2", className)}>
       {sizes.map((size) => {
         const isUnavailable = unavailableSet.has(size);
         const selected = value === size;
@@ -31,7 +31,7 @@ export function SizeSelector({
         return (
           <button key={size} type="button" role="radio" aria-checked={selected} aria-disabled={isUnavailable} disabled={isUnavailable} onClick={() => onChange(size)}
             className={cn(
-              "size-8 border text-xs font-semibold flex items-center justify-center transition-all",
+              "min-h-8 min-w-8 px-2 border text-xs font-semibold flex items-center justify-center transition-all",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
               isUnavailable &&
                 "text-dark/30 border-darker/10 line-through cursor-not-allowed",

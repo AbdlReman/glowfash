@@ -52,9 +52,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    description: `${product.name} by ${product.brand} from ${SITE_NAME}.`,
+    description: product.description,
     image: [absoluteUrl(product.image.src)],
-    sku: String(product.id),
+    sku: product.sku,
     brand: {
       "@type": "Brand",
       name: product.brand,
@@ -64,7 +64,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       url: absoluteUrl(`/shop/${product.id}`),
       priceCurrency: "USD",
       price: product.numericPrice,
-      availability: product.inStock
+      availability: product.stock > 0
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",

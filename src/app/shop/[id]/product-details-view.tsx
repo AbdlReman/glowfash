@@ -10,6 +10,7 @@ import { SizeSelector } from "@/components/ui/size-selector";
 import { QuantityInput } from "@/components/ui/quantity-input";
 import ProductCard from "@/components/cards/product-card";
 import CartModal from "@/components/modals/cart-modal";
+import SizeGuideModal from "@/components/modals/size-guide-modal";
 import {
   StarFill,
   ChevronLeft,
@@ -39,8 +40,9 @@ import {
 } from "@/components/ui/tabs";
 import {
   PRODUCTS,
-  DEFAULT_PRODUCT_SPECS,
   RELATED_PRODUCTS,
+  CARE_INSTRUCTIONS,
+  getProductAvailability,
   Product,
 } from "@/data/shop";
 
@@ -48,24 +50,33 @@ interface ProductDetailsViewProps {
   productId: number;
 }
 
-const UNAVAILABLE_SIZES = new Set(["S", "M"]);
+function formatCategory(category: string) {
+  return category.charAt(0).toUpperCase() + category.slice(1);
+}
 
 export default function ProductDetailsView({
   productId,
 }: ProductDetailsViewProps) {
   const product: Product =
-    PRODUCTS.find((p) => p.id === productId) || PRODUCTS[1];
-  const specs = DEFAULT_PRODUCT_SPECS;
+    PRODUCTS.find((p) => p.id === productId) || PRODUCTS[0];
+  const colorHexes = product.colors.map((color) => color.hex);
+  const inStock = product.stock > 0;
 
-  const [selectedImageIndex, setSelectedImageIndex] = useState(1);
-  const [selectedColor, setSelectedColor] = useState(specs.colors[0]);
-  const [selectedSize, setSelectedSize] = useState("L");
-  const [quantity, setQuantity] = useState(2);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [selectedColor, setSelectedColor] = useState(colorHexes[0]);
+  const [selectedSize, setSelectedSize] = useState(product.sizes[0]);
+  const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("details");
   const [wishlisted, setWishlisted] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
-  const thumbnailImages = product.gallery;
+  const thumbnailImages = product.gallery.length > 0 ? product.gallery : [product.image];
+  const selectedColorName =
+    product.colors.find((color) => color.hex === selectedColor)?.name ??
+    product.colors[0]?.name ??
+    "";
+  const selectedImage = thumbnailImages[selectedImageIndex] ?? product.image;
 
   const handlePrevThumb = () => {
     setSelectedImageIndex((prev) =>
@@ -79,6 +90,11 @@ export default function ProductDetailsView({
     );
   };
 
+  const handlePurchase = () => {
+    if (!inStock) return;
+    setCartOpen(true);
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-white pt-24 md:pt-32 pb-16 md:pb-24">
       <div className="container">
@@ -87,29 +103,31 @@ export default function ProductDetailsView({
           <div className="column-12 lg:column-6">
             <ScrollReveal mode="fade" direction="bottom" delay={100} className="flex flex-col gap-6" >
               <div className="relative w-full aspect-square overflow-hidden bg-primary-lighter">
-                <Image src={thumbnailImages[selectedImageIndex]} priority alt={product.name} className="object-cover object-center h-full w-full transition-opacity duration-300" />
+                <Image src={selectedImage} priority alt={product.name} className="object-cover object-center h-full w-full transition-opacity duration-300" />
               </div>
 
-              <div className="flex items-center gap-2 sm:gap-3">
-                <button type="button" onClick={handlePrevThumb} aria-label="Previous thumbnail" className="shrink-0 text-dark/40 hover:text-primary transition-colors cursor-pointer p-1">
-                  <ChevronLeft className="size-6 fill-current" />
-                </button>
+              {thumbnailImages.length > 1 && (
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <button type="button" onClick={handlePrevThumb} aria-label="Previous thumbnail" className="shrink-0 text-dark/40 hover:text-primary transition-colors cursor-pointer p-1">
+                    <ChevronLeft className="size-6 fill-current" />
+                  </button>
 
-                <div className="flex items-center justify-center gap-3 sm:gap-4.5 flex-1 overflow-hidden">
-                  {thumbnailImages.map((img, idx) => {
-                    const isSelected = selectedImageIndex === idx;
-                    return (
-                      <button key={idx} type="button" onClick={() => setSelectedImageIndex(idx)} className={cn("relative aspect-square w-30.5 p-1.25 overflow-hidden border transition-all cursor-pointer shrink", isSelected ? "border-primary" : "border-transparent")} >
-                        <Image src={img} alt={`${product.name} view ${idx + 1}`} className="object-cover object-center h-full w-full" />
-                      </button>
-                    );
-                  })}
+                  <div className="flex items-center justify-center gap-3 sm:gap-4.5 flex-1 overflow-hidden">
+                    {thumbnailImages.map((img, idx) => {
+                      const isSelected = selectedImageIndex === idx;
+                      return (
+                        <button key={idx} type="button" onClick={() => setSelectedImageIndex(idx)} className={cn("relative aspect-square w-30.5 p-1.25 overflow-hidden border transition-all cursor-pointer shrink", isSelected ? "border-primary" : "border-transparent")} >
+                          <Image src={img} alt={`${product.name} view ${idx + 1}`} className="object-cover object-center h-full w-full" />
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <button type="button" onClick={handleNextThumb} aria-label="Next thumbnail" className="shrink-0 text-dark/40 hover:text-primary transition-colors cursor-pointer p-1">
+                    <ChevronRight className="size-6 fill-current" />
+                  </button>
                 </div>
-
-                <button type="button" onClick={handleNextThumb} aria-label="Next thumbnail" className="shrink-0 text-dark/40 hover:text-primary transition-colors cursor-pointer p-1">
-                  <ChevronRight className="size-6 fill-current" />
-                </button>
-              </div>
+              )}
             </ScrollReveal>
           </div>
 
@@ -117,7 +135,7 @@ export default function ProductDetailsView({
           <div className="column-12 lg:column-6 text-start  2xl:column-5">
             <ScrollReveal mode="fade" direction="bottom" delay={200} className="flex flex-col 2xl:-ml-7" >
               <span className="text-sm font-semibold text-darker uppercase mb-2">
-                {product.category}
+                {formatCategory(product.category)}
               </span>
               <h1 className="product-title text-2xl sm:text-3xl font-semibold text-darker leading-tight mb-3">
                 {product.name}
@@ -146,58 +164,74 @@ export default function ProductDetailsView({
                   <span className="font-semibold text-darker w-28 shrink-0">
                     Color:
                   </span>
-                  <ColorSwatch colors={specs.colors} value={selectedColor} onChange={setSelectedColor} />
+                  <div className="flex items-center gap-3">
+                    <ColorSwatch colors={colorHexes} value={selectedColor} onChange={setSelectedColor} />
+                    <span className="text-dark/70">{selectedColorName}</span>
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <span className="font-semibold text-darker w-28 shrink-0">
                     SKU:
                   </span>
-                  <span className="text-dark/70">{specs.sku}</span>
+                  <span className="text-dark/70">{product.sku}</span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <span className="font-semibold text-darker w-28 shrink-0">
                     Categories:
                   </span>
-                  <span className="text-dark/70">{specs.categories}</span>
+                  <span className="text-dark/70">{formatCategory(product.category)}</span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <span className="font-semibold text-darker w-28 shrink-0">
                     Brand:
                   </span>
-                  <span className="text-dark/70">{specs.brand}</span>
+                  <span className="text-dark/70">{product.brand}</span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <span className="font-semibold text-darker w-28 shrink-0">
                     Availability:
                   </span>
-                  <span className="text-primary font-medium">
-                    {specs.availability}
+                  <span className={cn("font-medium", inStock ? "text-primary" : "text-danger")}>
+                    {getProductAvailability(product)}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <span className="font-semibold text-darker w-28 shrink-0">
+                <div className="flex items-start gap-3">
+                  <span className="font-semibold text-darker w-28 shrink-0 pt-1.5">
                     Size:
                   </span>
-                  <SizeSelector sizes={specs.sizes} value={selectedSize} unavailable={UNAVAILABLE_SIZES} onChange={setSelectedSize} />
+                  <div className="flex flex-col gap-2">
+                    <SizeSelector sizes={product.sizes} value={selectedSize} onChange={setSelectedSize} />
+                    <button
+                      type="button"
+                      onClick={() => setSizeGuideOpen(true)}
+                      className="text-xs font-medium text-darker hover:text-primary transition-colors cursor-pointer self-start underline underline-offset-4"
+                    >
+                      Size Guide
+                    </button>
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <span className="font-semibold text-darker w-28 shrink-0">
                     Quantity:
                   </span>
-                  <QuantityInput value={quantity} onChange={setQuantity} />
+                  <QuantityInput
+                    value={quantity}
+                    onChange={setQuantity}
+                    max={Math.max(product.stock, 1)}
+                  />
                 </div>
               </div>
 
               {/* Price + CTAs */}
               <div className="bg-[#FCF8F2] p-5 sm:p-6 mb-6 flex flex-col gap-4">
                 <div className="text-3xl sm:text-[2rem] font-semibold text-darker tracking-tight">
-                  {specs.priceAmount}
+                  {product.price}
                 </div>
 
                 <label className="flex items-start gap-2 text-xs text-dark/75 cursor-pointer self-start">
@@ -205,16 +239,16 @@ export default function ProductDetailsView({
                   <span className="inline-flex items-center gap-1.5 flex-wrap">
                     Add care plus service from{" "}
                     <strong className="text-darker font-semibold">
-                      {specs.carePrice}
+                      $8.00
                     </strong>
                   </span>
                 </label>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  <Button type="button" size="md">
+                  <Button type="button" size="md" disabled={!inStock} onClick={handlePurchase}>
                     Buy Now
                   </Button>
-                  <Button type="button" variant="outline-dark" size="md" >
+                  <Button type="button" variant="outline-dark" size="md" disabled={!inStock} onClick={handlePurchase}>
                     Add To Cart
                   </Button>
                 </div>
@@ -229,14 +263,13 @@ export default function ProductDetailsView({
                 >
                   <HeartFill className={cn("size-3.5", wishlisted ? "fill-primary" : "fill-current")} />
                   <span>
-                    {wishlisted ? "Added to Wish List" : "Add to Wish List"} (
-                    {specs.wishlistAdds})
+                    {wishlisted ? "Added to Wish List" : "Add to Wish List"}
                   </span>
                 </button>
               </div>
 
               <p className="text-sm text-body leading-relaxed mb-6">
-                {specs.shortDesc}
+                {product.shortDesc}
               </p>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-dark/60 border-t border-darker/10 pt-5">
@@ -292,7 +325,7 @@ export default function ProductDetailsView({
                   Product Details
                 </TabsTrigger>
                 <TabsTrigger variant="product" value="reviews">
-                  Reviews (242)
+                  Reviews ({product.reviewsCount})
                 </TabsTrigger>
                 <TabsTrigger variant="product" value="shipping">
                   Shipping & Payment
@@ -305,16 +338,7 @@ export default function ProductDetailsView({
                     Product Description
                   </h3>
                   <p className="text-base text-body leading-relaxed max-w-4xl">
-                    Contrary to popular belief, Lorem Ipsum is not simply random
-                    text. It has roots in a piece of classical Latin literature
-                    from 45 BC, making it over 2000 years old. Vivamus bibendum
-                    magna Lorem ipsum dolor sit amet, consectetur adipiscing
-                    elit. Contrary to popular roots in a piece of classical.
-                  </p>
-                  <p className="text-base text-body leading-relaxed max-w-4xl">
-                    Must explain to you how all this mistaken idea of denouncing
-                    pleasure and praising pain was born and I will give you a
-                    complete account of the system, and expound.
+                    {product.description}
                   </p>
                 </div>
 
@@ -326,14 +350,13 @@ export default function ProductDetailsView({
                     <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-base">
                       {(
                         [
-                          ["Brand", specs.itemDetails.brand],
-                          ["Product Code", specs.itemDetails.productCode],
-                          ["Reference", specs.itemDetails.reference],
-                          ["Type", specs.itemDetails.type],
-                          ["Reward Points", String(specs.itemDetails.rewardPoints)],
-                          ["Color", specs.itemDetails.color],
-                          ["Condition", specs.itemDetails.condition],
-                          ["Availability", specs.itemDetails.availability],
+                          ["Brand", product.brand],
+                          ["Product Code", product.sku],
+                          ["Reference", product.sku],
+                          ["Type", formatCategory(product.category)],
+                          ["Color", product.colors.map((color) => color.name).join(", ")],
+                          ["Condition", "New"],
+                          ["Availability", getProductAvailability(product)],
                         ] as const
                       ).map(([label, value]) => (
                         <div key={label} className="contents">
@@ -349,7 +372,7 @@ export default function ProductDetailsView({
                       Care & Instructions
                     </h4>
                     <p className="text-sm md:text-base text-body leading-relaxed max-w-md">
-                      {specs.careInstructions}
+                      {CARE_INSTRUCTIONS}
                     </p>
                   </div>
                 </div>
@@ -357,7 +380,7 @@ export default function ProductDetailsView({
 
               <TabsContent value="reviews" className="py-2 text-sm text-body text-start max-w-2xl">
                 <p className="font-semibold text-darker mb-2">
-                  Customer Reviews (242)
+                  Customer Reviews ({product.reviewsCount})
                 </p>
                 <p>
                   Verified buyers praise the craftsmanship, luminous finish, and
@@ -402,6 +425,11 @@ export default function ProductDetailsView({
       </div>
 
       <CartModal open={cartOpen} onClose={() => setCartOpen(false)} />
+      <SizeGuideModal
+        open={sizeGuideOpen}
+        onClose={() => setSizeGuideOpen(false)}
+        category={product.category}
+      />
     </div>
   );
 }
