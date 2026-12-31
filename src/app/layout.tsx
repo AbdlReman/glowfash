@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Montserrat, Outfit } from "next/font/google";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
@@ -6,7 +7,7 @@ import JsonLd from "@/components/seo/json-ld";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Preloader from "@/components/ui/preloader";
 import { organizationJsonLd } from "@/lib/seo";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { GTM_ID, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "@/css/globals.css";
 
 const montserrat = Montserrat({
@@ -79,6 +80,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${montserrat.variable} ${outfit.variable} h-full antialiased`}>
       <body suppressHydrationWarning={true} className={`${montserrat.className} prose-heading:text- min-h-full flex flex-col text-body`}>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <JsonLd data={organizationJsonLd()} />
         <Preloader />
         <TooltipProvider>
@@ -86,6 +96,20 @@ export default function RootLayout({
           {children}
           <Footer />
         </TooltipProvider>
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+            window.gtag('js', new Date());
+          `}
+        </Script>
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_ID}');`}
+        </Script>
       </body>
     </html>
   );
