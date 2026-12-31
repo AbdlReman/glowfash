@@ -59,7 +59,7 @@ export default function ProductCard({
         </ul>
       </div>
       <div className="p-6 lg:p-4 xl:p-6">
-        <Link href={`/shop/${product.id}`} className="font-serif text-lg lg:text-xl font-bold leading-relaxed text-darker group-hover:text-primary transition-colors mb-2 block" >
+        <Link href={`/shop/${product.id}`} className="product-title text-base lg:text-lg font-medium leading-relaxed text-darker group-hover:text-primary transition-colors mb-2 block" >
           {product.name}
         </Link>
         {showReviews && (

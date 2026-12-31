@@ -109,7 +109,7 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
                           <Image src={product.image} fill alt={product.name} className="object-cover object-center group-hover:scale-105 transition-transform" />
                         </div>
                         <div className="flex flex-col gap-1 text-start min-w-0">
-                          <h4 className="font-serif text-sm sm:text-base font-bold text-darker group-hover:text-primary transition-colors truncate">
+                          <h4 className="product-title text-sm sm:text-base font-medium text-darker group-hover:text-primary transition-colors truncate">
                             {product.name}
                           </h4>
                           <div className="flex items-center gap-2 text-xs text-dark/50 capitalize mt-0.5">

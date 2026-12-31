@@ -36,7 +36,7 @@ interface NavLinkProps {
 
 
 const linkStyle = cva(
-  "relative flex items-center px-0 py-2 gap-1.25 justify-between text-sm xl:text-base font-medium transition-all duration-200",
+  "relative flex items-center px-0 py-2 gap-1.25 justify-between font-serif text-xs xl:text-sm font-medium uppercase tracking-[0.14em] transition-all duration-200",
   {
     variants: {
       active: {
@@ -47,7 +47,7 @@ const linkStyle = cva(
   }
 );
 
-const subLinkStyle = cva("flex items-center gap-3 px-3.5 py-2.5 text-sm font-normal transition-all duration-200", {
+const subLinkStyle = cva("flex items-center gap-3 px-3.5 py-2.5 font-serif text-xs font-medium uppercase tracking-[0.12em] transition-all duration-200", {
   variants: {
     active: {
       true: "bg-white/10 text-white ps-4",
@@ -479,13 +479,13 @@ export default function Menubar() {
                 </div>
                 <ul className="hidden lg:flex items-center gap-5 xl:gap-6 justify-end w-1/3">
                   <li>
-                    <Link href="/wishlist" className="relative flex items-center gap-1.5 text-sm xl:text-base font-medium text-white hover:text-primary transition-colors">
+                    <Link href="/wishlist" className="relative flex items-center gap-1.5 font-serif text-xs xl:text-sm font-medium uppercase tracking-[0.14em] text-white hover:text-primary transition-colors">
                       <span>Wishlist</span>
                       <span className="absolute -top-2 -inset-e-3 flex items-center justify-center size-4 text-[10px] font-bold rounded-full bg-primary text-darker leading-none pt-0.5">3</span>
                     </Link>
                   </li>
                   <li>
-                    <button type="button" className="flex items-center gap-1.5 text-sm xl:text-base font-medium text-white hover:text-primary transition-colors" onClick={() => {
+                    <button type="button" className="flex items-center gap-1.5 font-serif text-xs xl:text-sm font-medium uppercase tracking-[0.14em] text-white hover:text-primary transition-colors" onClick={() => {
                         setAuthMode("login");
                         setAuthOpen(true);
                       }} >
@@ -514,11 +514,11 @@ export default function Menubar() {
           <NavContent className="flex flex-col gap-x-4 gap-y-1 text-white font-normal" onNavigate={closeMobile} />
           <div className="h-px bg-white/10 my-2" />
           <div className="flex flex-col gap-4">
-            <Link href="/wishlist" onClick={closeMobile} className="relative flex items-center gap-2 text-base font-normal text-white hover:text-primary transition-colors">
+            <Link href="/wishlist" onClick={closeMobile} className="relative flex items-center gap-2 font-serif text-sm font-medium uppercase tracking-[0.14em] text-white hover:text-primary transition-colors">
               <span>Wishlist</span>
               <span className="flex items-center justify-center size-5 text-xs font-bold rounded-full bg-primary text-darker">3</span>
             </Link>
-            <button type="button" className="flex items-center gap-1.5 text-sm xl:text-base font-medium text-white hover:text-primary transition-colors" onClick={() => {
+            <button type="button" className="flex items-center gap-1.5 font-serif text-sm font-medium uppercase tracking-[0.14em] text-white hover:text-primary transition-colors" onClick={() => {
                 setAuthMode("login");
                 setAuthOpen(true);
               }} >

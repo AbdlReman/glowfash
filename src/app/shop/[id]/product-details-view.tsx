@@ -119,7 +119,7 @@ export default function ProductDetailsView({
               <span className="text-sm font-semibold text-darker uppercase mb-2">
                 {product.category}
               </span>
-              <h1 className="text-2xl sm:text-3xl font-semibold text-darker leading-tight mb-3">
+              <h1 className="product-title text-2xl sm:text-3xl font-semibold text-darker leading-tight mb-3">
                 {product.name}
               </h1>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6 lg:mb-9 pt-4 border-t border-lighter">
@@ -196,7 +196,7 @@ export default function ProductDetailsView({
 
               {/* Price + CTAs */}
               <div className="bg-[#FCF8F2] p-5 sm:p-6 mb-6 flex flex-col gap-4">
-                <div className="font-serif text-3xl sm:text-[2rem] font-semibold text-darker tracking-tight">
+                <div className="text-3xl sm:text-[2rem] font-semibold text-darker tracking-tight">
                   {specs.priceAmount}
                 </div>
 

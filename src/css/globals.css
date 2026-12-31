@@ -20,9 +20,10 @@
 }
 
 @theme {
-  --font-sans-serif: Montserrat, sans-serif;
+  --font-sans-serif: var(--font-montserrat), Montserrat, sans-serif;
   --font-cursive: 'The Nautigal', cursive;
-  --font-serif: Cormorant, serif;
+  --font-serif: var(--font-outfit), Outfit, sans-serif;
+  --font-display: var(--font-outfit), Outfit, sans-serif;
   --color-primary: #E6A453;
   --color-primary-lighter: #FEF6EA;
   --color-primary-light: #E0AF0C;
@@ -54,9 +55,27 @@ h4,
 h5,
 h6,
 .heading {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+label,
+legend,
+button,
+nav a,
+nav button {
+  font-family: var(--font-display);
 }
 
 .sub-heading {
   font-family: var(--font-cursive);
+}
+
+.product-title {
+  font-family: var(--font-sans-serif);
+  letter-spacing: normal;
+}
+
+.uppercase {
+  font-family: var(--font-display);
 }

@@ -65,7 +65,7 @@ export default function CartModal({ open, onClose }: CartModalProps) {
                       <Image src={item.image} fill alt={item.name} className="object-cover object-center" />
                     </div>
                     <div className="flex flex-col grow min-w-0">
-                      <h4 className="font-serif text-xs sm:text-sm font-semibold text-darker truncate">
+                      <h4 className="product-title text-xs sm:text-sm font-semibold text-darker truncate">
                         {item.name}
                       </h4>
                       <span className="text-xs text-dark/50">Qty: {item.qty}</span>

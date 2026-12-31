@@ -94,7 +94,7 @@ export function ShoppingCart({ gap = "default", className }: ShoppingCartProps) 
                               />
                             </div>
                             <div className="flex flex-col gap-0.5 min-w-0">
-                              <h3 className="font-serif text-sm md:text-base font-semibold text-darker truncate">
+                              <h3 className="product-title text-sm md:text-base font-semibold text-darker truncate">
                                 {item.product.name}
                               </h3>
                               <span className="text-xs text-dark/50 truncate">{item.variant}</span>
@@ -210,7 +210,7 @@ export function ShoppingCart({ gap = "default", className }: ShoppingCartProps) 
                   </div>
                   <div className="flex items-center justify-between text-base font-bold text-darker pt-1">
                     <span>Total</span>
-                    <span className="font-serif text-xl">${subtotal.toLocaleString()}.00</span>
+                    <span className="text-xl font-semibold">${subtotal.toLocaleString()}.00</span>
                   </div>
                   <Button nativeButton={false} full block className="mt-2 shadow-xs" render={<Link href="/checkout" />}>
                     Proceed To Checkout

@@ -176,7 +176,7 @@ export function Checkout({ gap = "default", className }: CheckoutProps) {
                               />
                             </div>
                             <div className="flex flex-col grow min-w-0">
-                              <h4 className="font-serif text-xs sm:text-sm font-semibold text-darker truncate">
+                              <h4 className="product-title text-xs sm:text-sm font-semibold text-darker truncate">
                                 {item.product.name}
                               </h4>
                               <span className="text-xs text-dark/50 truncate">{item.variant}</span>
@@ -224,7 +224,7 @@ export function Checkout({ gap = "default", className }: CheckoutProps) {
 
                     <div className="flex items-center justify-between text-base sm:text-lg font-bold text-darker pt-4">
                       <span>Total</span>
-                      <span className="font-serif text-xl">${subtotal.toLocaleString()}.00</span>
+                      <span className="text-xl font-semibold">${subtotal.toLocaleString()}.00</span>
                     </div>
 
                     <Button type="submit" full block className="mt-2 shadow-xs">
