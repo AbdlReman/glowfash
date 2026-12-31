@@ -1,6 +1,6 @@
-# Ornato - Elegant Jewelry Store Landing Page Template
+ Elegant Jewelry Store Landing Page Template
 
-**Ornato** is a Next.js Elegant Jewelry Store Landing Page Template crafted with a modern architecture, rich aesthetics, and a premium visual user experience. Built using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
+is a Next.js Elegant Jewelry Store Landing Page Template crafted with a modern architecture, rich aesthetics, and a premium visual user experience. Built using Next.js 16 App Router, React 19, TypeScript, and Tailwind CSS v4.
 
 ---
 
