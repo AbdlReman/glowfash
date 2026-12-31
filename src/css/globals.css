@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+@import "./utilities/font-faces.css";
+@import "./utilities/grid.css";
+@import "./utilities/content.css";
+@import "./components/effect.css";
+@import "./components/scroll-reveal.css";
+@import "./components/decoration.css";
+@import "./components/accordion.css";
+
+:root {
+  --menubar-height: 146px;
+  --page-gap: 1rem;
+  --radius: 1.25rem;
+
+  @media (width >=theme(--breakpoint-md)) {
+    --page-gap: 1.875rem
+  }
+}
+
+@theme {
+  --font-sans-serif: Montserrat, sans-serif;
+  --font-cursive: 'The Nautigal', cursive;
+  --font-serif: Cormorant, serif;
+  --color-primary: #E6A453;
+  --color-primary-lighter: #FEF6EA;
+  --color-primary-light: #E0AF0C;
+  --color-primary-dark: #C29257;
+  --color-secondary: #A6B0BA;
+  --color-body: #4B545D;
+  --color-dark: #020D12;
+  --color-darker: #121C27;
+  --color-darkest: #0D0D0E;
+  --color-light: #CBD1D6;
+  --color-lighter: #E2E8F0;
+  --color-lightest: #F7F8F9;
+  --color-danger: #BD1F17;
+  --color-warning: #FFC310;
+  --color-danger-lighter: #FEEBED;
+  --color-danger-light: #FF9B9B;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--color-white);
+  font-family: var(--font-sans-serif);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.heading {
+  font-family: var(--font-serif);
+}
+
+.sub-heading {
+  font-family: var(--font-cursive);
+}
