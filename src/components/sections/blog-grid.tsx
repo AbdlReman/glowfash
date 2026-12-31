@@ -54,9 +54,9 @@ export default function BlogGrid({ gap = "default", className }: BlogGridProps) 
         <div className="container" ref={gridRef}>
           <div className="row g-8">
             {paginatedPosts.map((post, index) => (
-              <div key={post.id} className="column-12 sm:column-6 lg:column-4">
+              <div key={post.slug} className="column-12 sm:column-6 lg:column-4">
                 <ScrollReveal mode="fade" direction="bottom" className={cn("group flex flex-col bg-white overflow-hidden text-start h-full cursor-pointer", getDelayClass(index))}>
-                  <Link href={`/blog/${post.id}`} className="flex flex-col h-full">
+                  <Link href={`/blog/${post.slug}`} className="flex flex-col h-full">
                     <div className="relative w-full aspect-[4/3] overflow-hidden bg-primary-lighter mb-4 shadow-sm group-hover:shadow-md transition-all duration-300">
                       <Image src={post.image} fill alt={post.title} className="object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                     </div>

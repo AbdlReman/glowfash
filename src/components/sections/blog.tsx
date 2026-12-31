@@ -46,11 +46,11 @@ export default function Blog({ gap = "default", className }: BlogProps) {
           <Carousel className="w-full relative" autoplay={true} opts={{ align: "start", scrollMode: "page", breakpoints: { "(min-width: 1200px)": { active: false, }, }, }}>
             <CarouselContent className="-ml-7.5">
               {homePosts.map((post, index) => (
-                <CarouselItem key={post.id} className="pl-7.5 basis-1/1 md:basis-1/2 xl:basis-1/3 group">
+                <CarouselItem key={post.slug} className="pl-7.5 basis-1/1 md:basis-1/2 xl:basis-1/3 group">
                   <ScrollReveal mode="fade" direction="bottom" className={cn("flex flex-col cursor-pointer", getDelayClass(index))}>
-                    <Link href={`/blog/${post.id}`} className="flex flex-col h-full">
-                      <div className="relative w-full overflow-hidden mb-8">
-                        <Image src={post.image} alt={post.title} className="object-cover object-center group-hover:scale-105 transition-transform duration-500" />
+                    <Link href={`/blog/${post.slug}`} className="flex flex-col h-full">
+                      <div className="relative w-full aspect-[4/3] overflow-hidden mb-8">
+                        <Image src={post.image} fill alt={post.title} className="object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                       </div>
                       <span className="text-sm lg:text-base font-normal text-dark/50 mb-1.5"> {post.date} </span>
                       <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-darker group-hover:text-primary transition-colors line-clamp-2 leading-snug mb-4"> {post.title} </h3>

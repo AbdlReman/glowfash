@@ -28,7 +28,7 @@ export const NAV_ITEMS = [
         label: "Blog",
         children: [
           { label: "Blog Grid", href: "/blog" },
-          { label: "Single Post", href: "/blog/1" },
+          { label: "Single Post", href: "/blog/lisa-goals-world-cup-ring-nova-flux" },
         ],
       },
       { label: "FAQs", href: "/faqs" },
