@@ -252,18 +252,6 @@ function CarouselItem({
   const { orientation, api, scrollDirection } = useCarousel()
   const itemRef = React.useRef<HTMLDivElement>(null)
   const [isActive, setIsActive] = React.useState(false)
-  const [isPreloaderDone, setIsPreloaderDone] = React.useState(false)
-
-  React.useEffect(() => {
-    if (typeof document !== "undefined" && document.documentElement.getAttribute("data-loaded") === "true") {
-      setIsPreloaderDone(true)
-      return
-    }
-
-    const handleComplete = () => setIsPreloaderDone(true)
-    window.addEventListener("preloaderComplete", handleComplete)
-    return () => window.removeEventListener("preloaderComplete", handleComplete)
-  }, [])
 
   React.useEffect(() => {
     if (!api || !itemRef.current) return
@@ -286,10 +274,8 @@ function CarouselItem({
     }
   }, [api])
 
-  const showActive = isActive && isPreloaderDone
-
   return (
-    <div ref={itemRef} role="group" aria-roledescription="slide" aria-selected={showActive} data-active={showActive ? "" : undefined} data-direction={scrollDirection} className={cn( "group/slide min-w-0 shrink-0 grow-0 basis-full", orientation === "horizontal" ? "pl-4" : "pt-4", className )} {...props}/>
+    <div ref={itemRef} role="group" aria-roledescription="slide" aria-selected={isActive} data-active={isActive ? "" : undefined} data-direction={scrollDirection} className={cn( "group/slide min-w-0 shrink-0 grow-0 basis-full", orientation === "horizontal" ? "pl-4" : "pt-4", className )} {...props}/>
   )
 }
 

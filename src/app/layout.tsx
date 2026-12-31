@@ -5,7 +5,6 @@ import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import JsonLd from "@/components/seo/json-ld";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Preloader from "@/components/ui/preloader";
 import { organizationJsonLd } from "@/lib/seo";
 import { GTM_ID, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "@/css/globals.css";
@@ -90,7 +89,6 @@ export default function RootLayout({
           />
         </noscript>
         <JsonLd data={organizationJsonLd()} />
-        <Preloader />
         <TooltipProvider>
           <Navbar />
           {children}
