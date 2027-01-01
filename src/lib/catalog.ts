@@ -1,7 +1,7 @@
 import "server-only";
 
 import { connection } from "next/server";
-import { PRODUCTS, type Product } from "@/data/shop";
+import { PRODUCTS, sortStorefrontProducts, type Product } from "@/data/shop";
 import { readCatalogStore } from "@/lib/catalog-store";
 
 function money(value: number) {
@@ -12,7 +12,7 @@ export async function getPublicProducts(): Promise<Product[]> {
   await connection();
   const store = await readCatalogStore();
 
-  return PRODUCTS.map((product) => {
+  return sortStorefrontProducts(PRODUCTS.map((product) => {
     if (!product.slug) return product;
     const overlay = store.products[product.slug];
     if (!overlay) return product;
@@ -36,7 +36,7 @@ export async function getPublicProducts(): Promise<Product[]> {
       price: money(numericPrice),
       compareAtPrice: overlay.compareAtPrice ?? product.compareAtPrice,
     };
-  });
+  }));
 }
 
 export async function getPublicProductBySlug(slug: string) {

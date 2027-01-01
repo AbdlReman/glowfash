@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import PageHeader from "@/components/sections/page-header";
 import ProductDetailsView from "./product-details-view";
 import JsonLd from "@/components/seo/json-ld";
-import { PRODUCTS, getProductImageSrc } from "@/data/shop";
+import { PRODUCTS, getProductImageSrc, sortStorefrontProducts } from "@/data/shop";
 import { getPublicProductById, getPublicProducts } from "@/lib/catalog";
 import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 import { SITE_NAME, absoluteUrl } from "@/lib/site";
@@ -45,9 +45,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const relatedProducts = (await getPublicProducts())
-    .filter((item) => item.id !== product.id)
-    .slice(0, 4);
+  const relatedProducts = sortStorefrontProducts(
+    (await getPublicProducts()).filter((item) => item.id !== product.id)
+  ).slice(0, 4);
 
   const productJsonLd = {
     "@context": "https://schema.org",

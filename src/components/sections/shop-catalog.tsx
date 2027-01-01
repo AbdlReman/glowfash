@@ -10,6 +10,8 @@ import {
   CATEGORY_FILTERS,
   BRAND_FILTERS,
   STOCK_FILTERS,
+  isProductAvailable,
+  sortStorefrontProducts,
   type Product,
 } from "@/data/shop";
 import CartModal from "@/components/modals/cart-modal";
@@ -235,8 +237,8 @@ export default function ShopCatalog({ gap = "default", className, products = PRO
 
     if (selectedStock.length > 0) {
       base = base.filter((p) => {
-        if (selectedStock.includes("instock") && p.inStock) return true;
-        if (selectedStock.includes("outofstock") && !p.inStock) return true;
+        if (selectedStock.includes("instock") && isProductAvailable(p)) return true;
+        if (selectedStock.includes("outofstock") && !isProductAvailable(p)) return true;
         return false;
       });
     }
@@ -282,8 +284,8 @@ export default function ShopCatalog({ gap = "default", className, products = PRO
     // 4. Stock Status Filter
     if (selectedStock.length > 0) {
       result = result.filter((p) => {
-        if (selectedStock.includes("instock") && p.inStock) return true;
-        if (selectedStock.includes("outofstock") && !p.inStock) return true;
+        if (selectedStock.includes("instock") && isProductAvailable(p)) return true;
+        if (selectedStock.includes("outofstock") && !isProductAvailable(p)) return true;
         return false;
       });
     }
@@ -314,7 +316,7 @@ export default function ShopCatalog({ gap = "default", className, products = PRO
         break;
     }
 
-    return result;
+    return sortStorefrontProducts(result);
   }, [products, searchQuery, selectedCategory, selectedBrands, selectedStock, priceRange, sortBy]);
 
   const {
@@ -335,8 +337,8 @@ export default function ShopCatalog({ gap = "default", className, products = PRO
   };
 
   const stockCounts = useMemo(() => ({
-    instock: products.filter((product) => product.inStock && product.stock > 0).length,
-    outofstock: products.filter((product) => !product.inStock || product.stock <= 0).length,
+    instock: products.filter((product) => isProductAvailable(product)).length,
+    outofstock: products.filter((product) => !isProductAvailable(product)).length,
   }), [products]);
 
   const isAnyFilterActive =

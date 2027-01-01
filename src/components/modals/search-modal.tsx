@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { Cross, Search, ArrowRight } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { PRODUCTS, getProductHref, type Product } from "@/data/shop";
+import { PRODUCTS, getProductHref, isProductAvailable, sortStorefrontProducts, type Product } from "@/data/shop";
 import ctaA from "@/images/cta-a.jpg";
 import {
   Modal,
@@ -49,10 +49,10 @@ export default function SearchModal({ open, onClose, products = PRODUCTS }: Sear
   const searchResults = useMemo(() => {
     if (!query.trim()) return [];
     const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    return products.filter((p) => {
+    return sortStorefrontProducts(products.filter((p) => {
       const searchableText = `${p.name} ${p.category} ${p.brand} ${p.price}`.toLowerCase();
       return tokens.every((token) => searchableText.includes(token));
-    });
+    }));
   }, [query, products]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -119,6 +119,12 @@ export default function SearchModal({ open, onClose, products = PRODUCTS }: Sear
                             </span>
                             <span>•</span>
                             <span>{product.brand}</span>
+                            {!isProductAvailable(product) && (
+                              <>
+                                <span>•</span>
+                                <span className="font-semibold text-darker uppercase">Out of stock</span>
+                              </>
+                            )}
                           </div>
                         </div>
                       </div>

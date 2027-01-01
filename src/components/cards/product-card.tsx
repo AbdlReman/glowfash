@@ -6,7 +6,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Heart, CartAlt, Eye, StarFill } from "@/components/icons";
 import { Button } from "@/components/ui/button";
-import { formatCompareAtPrice, getProductHref, type Product } from "@/data/shop";
+import { formatCompareAtPrice, getProductHref, isProductAvailable, type Product } from "@/data/shop";
 
 export interface ProductCardProps {
   product: Product;
@@ -30,6 +30,7 @@ export default function ProductCard({
   const [internalWishlisted, setInternalWishlisted] = useState(false);
   const isControlled = isWishlistedProp !== undefined;
   const isWishlisted = isControlled ? isWishlistedProp : internalWishlisted;
+  const available = isProductAvailable(product);
 
   const handleToggleWishlist = () => {
     if (isControlled) {
@@ -46,8 +47,8 @@ export default function ProductCard({
         <Link href={getProductHref(product)} className="relative w-full aspect-square overflow-hidden block" >
           <Image src={product.image} fill alt={product.name} className="object-cover object-center group-hover:scale-105 transition-transform duration-500" />
         </Link>
-        {!product.inStock && (
-          <span className="absolute top-3 left-3 z-10 bg-darker text-white text-[11px] font-semibold uppercase tracking-wide px-2 py-1">
+        {!available && (
+          <span className="absolute top-3 left-3 z-20 bg-darker text-white text-[11px] font-semibold uppercase tracking-wide px-2 py-1">
             Out of stock
           </span>
         )}
@@ -59,7 +60,7 @@ export default function ProductCard({
             <Button active={isWishlisted} variant="light" pill size="sm" onlyIcon aria-label="Add to Wishlist" icon={<Heart />} onClick={handleToggleWishlist} />
           </li>
           <li>
-            <Button variant="light" pill size="sm" onlyIcon aria-label="Add to Cart" icon={<CartAlt />} onClick={onAddToCart} disabled={!product.inStock} />
+            <Button variant="light" pill size="sm" onlyIcon aria-label="Add to Cart" icon={<CartAlt />} onClick={onAddToCart} disabled={!available} />
           </li>
         </ul>
       </div>

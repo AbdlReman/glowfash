@@ -58,13 +58,17 @@ async function withMongo<T>(fn: (db: import("mongodb").Db) => Promise<T>): Promi
   const uri = process.env.MONGODB_URI;
   if (!uri) return null;
 
-  const { MongoClient } = await import("mongodb");
-  const client = new MongoClient(uri);
-  await client.connect();
   try {
-    return await fn(client.db("glowfash"));
-  } finally {
-    await client.close();
+    const { MongoClient } = await import("mongodb");
+    const client = new MongoClient(uri);
+    await client.connect();
+    try {
+      return await fn(client.db("glowfash"));
+    } finally {
+      await client.close();
+    }
+  } catch {
+    return null;
   }
 }
 

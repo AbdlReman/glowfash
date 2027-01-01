@@ -9,6 +9,7 @@ import WhyUs from "@/components/sections/why-us";
 import { createPageMetadata } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 import { getPublicProducts } from "@/lib/catalog";
+import { sortStorefrontProducts } from "@/data/shop";
 
 export const metadata = createPageMetadata({
   absoluteTitle: SITE_TITLE,
@@ -18,7 +19,7 @@ export const metadata = createPageMetadata({
 
 export default async function Home() {
   const products = await getPublicProducts();
-  const featured = products.filter((product) => product.slug).slice(0, 4);
+  const featured = sortStorefrontProducts(products.filter((product) => product.slug)).slice(0, 4);
 
   return (
     <React.Fragment>

@@ -167,8 +167,22 @@ export function getSizeGuide(category: string): SizeGuide {
   return SIZE_GUIDES[category] ?? SIZE_GUIDES.earrings;
 }
 
+export function isProductAvailable(product: Pick<Product, "inStock" | "stock">) {
+  return product.inStock && product.stock > 0;
+}
+
+function storefrontRank(product: Pick<Product, "inStock" | "stock" | "slug">) {
+  if (!isProductAvailable(product)) return 2;
+  if (!product.slug) return 1;
+  return 0;
+}
+
+export function sortStorefrontProducts<T extends Pick<Product, "inStock" | "stock" | "slug">>(products: T[]) {
+  return [...products].sort((a, b) => storefrontRank(a) - storefrontRank(b));
+}
+
 export function getProductAvailability(product: Product) {
-  if (product.stock <= 0 || !product.inStock) {
+  if (!isProductAvailable(product)) {
     return "Out of Stock";
   }
 
