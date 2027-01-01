@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import PageHeader from "@/components/sections/page-header";
 import ProductDetailsView from "./product-details-view";
 import JsonLd from "@/components/seo/json-ld";
-import { PRODUCTS } from "@/data/shop";
+import { PRODUCTS, getProductImageSrc } from "@/data/shop";
+import { getPublicProductById, getPublicProducts } from "@/lib/catalog";
 import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
 import { SITE_NAME, absoluteUrl } from "@/lib/site";
 
@@ -18,14 +19,9 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-function getProduct(id: string) {
-  const productId = Number.parseInt(id, 10);
-  return PRODUCTS.find((product) => product.id === productId);
-}
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
-  const product = getProduct(id);
+  const product = PRODUCTS.find((item) => item.id === Number.parseInt(id, 10));
 
   if (!product) {
     return { title: "Product", robots: { index: false, follow: false } };
@@ -35,25 +31,30 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: product.name,
     description: `Shop ${product.name} by ${product.brand} at ${SITE_NAME}. ${product.category} jewelry priced at ${product.price}.`,
     path: `/shop/${product.id}`,
-    image: product.image.src,
+    image: getProductImageSrc(product.image),
     imageAlt: product.name,
   });
 }
 
 export default async function ProductDetailPage({ params }: PageProps) {
   const resolvedParams = await params;
-  const product = getProduct(resolvedParams.id);
+  const productId = Number.parseInt(resolvedParams.id, 10);
+  const product = await getPublicProductById(productId);
 
   if (!product) {
     notFound();
   }
+
+  const relatedProducts = (await getPublicProducts())
+    .filter((item) => item.id !== product.id)
+    .slice(0, 4);
 
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: [absoluteUrl(product.image.src)],
+    image: [absoluteUrl(getProductImageSrc(product.image))],
     sku: product.sku,
     brand: {
       "@type": "Brand",
@@ -64,7 +65,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       url: absoluteUrl(`/shop/${product.id}`),
       priceCurrency: "USD",
       price: product.numericPrice,
-      availability: product.stock > 0
+      availability: product.stock > 0 && product.inStock
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
@@ -88,7 +89,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       />
       <PageHeader slim />
       <main className="relative grow flex flex-col overflow-x-hidden">
-        <ProductDetailsView productId={product.id} />
+        <ProductDetailsView product={product} relatedProducts={relatedProducts} />
       </main>
     </React.Fragment>
   );

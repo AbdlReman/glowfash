@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { StaticImageData } from "next/image";
+import type { ProductImage } from "@/data/shop";
 import { Cross } from "@/components/icons";
 import { PRODUCTS } from "@/data/shop";
 import { Button } from "@/components/ui/button";
@@ -25,23 +25,23 @@ interface CartItem {
   name: string;
   qty: number;
   price: string;
-  image: StaticImageData;
+  image: ProductImage;
 }
 
 export default function CartModal({ open, onClose }: CartModalProps) {
   const [items, setItems] = useState<CartItem[]>([
     {
-      id: 1,
-      name: "Birthstone Diamond Bracelet",
+      id: PRODUCTS[0].id,
+      name: PRODUCTS[0].name,
       qty: 1,
-      price: "$44.00 – $85.00",
+      price: PRODUCTS[0].price,
       image: PRODUCTS[0].image,
     },
     {
-      id: 2,
-      name: "Gold Jewel Topaz Earrings",
+      id: PRODUCTS[1].id,
+      name: PRODUCTS[1].name,
       qty: 1,
-      price: "$44.00 – $85.00",
+      price: PRODUCTS[1].price,
       image: PRODUCTS[1].image,
     },
   ]);

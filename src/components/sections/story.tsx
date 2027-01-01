@@ -42,7 +42,7 @@ export default function Story({ gap = "default", className }: StoryProps) {
                   <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white uppercase mb-3 md:mb-5">HERITAGE OF UNCOMPROMISED QUALITY</h2>
                 </ScrollReveal>
                 <ScrollReveal mode="fade" direction="bottom" delay={200}>
-                  <p className="text-white/80 text-sm md:text-base leading-relaxed  mb-3 md:mb-5">Every AURA piece begins as a sketch and ends in the hands of a master goldsmith with decades of training. We source our gold and diamonds through fully traceable, ethical channels, and back every creation with a promise of lifetime care — because a piece built to be passed down deserves nothing less.</p>
+                  <p className="text-white/80 text-sm md:text-base leading-relaxed  mb-3 md:mb-5">Every Glowfash piece is chosen for everyday shine, a lasting gold-tone finish, and comfortable wear. We focus on polished details and pieces that are easy to style, with a promise of careful packing and support after you order.</p>
                 </ScrollReveal>
                 <ScrollReveal mode="fade" direction="bottom" delay={250}>
                   <div className="flex flex-col gap-7.5 pt-4">

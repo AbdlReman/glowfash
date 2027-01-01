@@ -77,7 +77,7 @@ export default function WhyUs({ gap = "default", className }: WhyUsProps) {
                 </ScrollReveal>
                 <ScrollReveal mode="fade" direction="bottom" delay={150}>
                   <p className="text-body text-base xl:text-lg font-normal leading-relaxed mb-6 lg:mb-8">
-                    Every piece in our collection is more than just jewelry—it&apos;s a masterpiece sculpted with patience, passion, and precision. From raw 18K &amp; 22K pure gold to hand-polished perfection.
+                    Every piece in our collection is designed for everyday shine, with a lasting gold-tone finish and comfortable wear.
                   </p>
                 </ScrollReveal>
                 <ScrollReveal mode="fade" direction="bottom" delay={200}>
@@ -108,7 +108,7 @@ export default function WhyUs({ gap = "default", className }: WhyUsProps) {
                 </ScrollReveal>
                 <ScrollReveal mode="fade" direction="bottom" delay={150}>
                   <p className="text-body text-base xl:text-lg font-normal leading-relaxed mb-6 lg:mb-8">
-                    Pure gold carries an undeniable glow—one that captures light, attention, and emotion. Our Radiance in Gold collection celebrates the timeless allure of 18K and 22K hallmarked gold, transformed into breathtaking silhouettes that amplify your inner elegance. Wear it not just as jewelry, but as your signature statement.
+                    A warm gold finish carries an undeniable glow. Our collection celebrates polished gold-tone silhouettes that catch the light and elevate everyday looks. Wear it not just as jewelry, but as your signature statement.
                   </p>
                 </ScrollReveal>
                 <ScrollReveal mode="fade" direction="bottom" delay={200}>

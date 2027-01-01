@@ -23,8 +23,8 @@ type CartItem = {
 };
 
 const INITIAL_ITEMS: CartItem[] = [
-  { product: PRODUCTS[6], variant: "18k Yellow Gold, Size 6", quantity: 1 },
-  { product: PRODUCTS[1], variant: "Rose Gold, Size 7", quantity: 1 },
+  { product: PRODUCTS.find((product) => product.id === 17) ?? PRODUCTS[0], variant: "18K Gold Plated, 18\"", quantity: 1 },
+  { product: PRODUCTS.find((product) => product.id === 25) ?? PRODUCTS[1], variant: "18K Gold Plated, One Size", quantity: 1 },
 ];
 
 type CheckoutProps = {
@@ -40,14 +40,29 @@ export function Checkout({ gap = "default", className }: CheckoutProps) {
   const [newsOffers, setNewsOffers] = useState<boolean>(false);
   const [saveInfo, setSaveInfo] = useState<boolean>(false);
   const [items] = useState<CartItem[]>(INITIAL_ITEMS);
+  const [checkoutError, setCheckoutError] = useState<string>("");
 
   const subtotal = items.reduce(
     (acc, item) => acc + item.product.numericPrice * item.quantity,
     0
   );
 
-  const handleSubmitOrder = (e: React.FormEvent) => {
+  const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
+    setCheckoutError("");
+    const response = await fetch("/api/checkout/validate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        items: items.map((item) => ({ id: item.product.id, quantity: item.quantity })),
+      }),
+    });
+
+    if (!response.ok) {
+      setCheckoutError("One or more items are out of stock. Please update your cart.");
+      return;
+    }
+
     setOrderSuccessOpen(true);
   };
 
@@ -227,6 +242,9 @@ export function Checkout({ gap = "default", className }: CheckoutProps) {
                       <span className="text-xl font-semibold">${subtotal.toLocaleString()}.00</span>
                     </div>
 
+                    {checkoutError && (
+                      <p className="text-sm text-danger">{checkoutError}</p>
+                    )}
                     <Button type="submit" full block className="mt-2 shadow-xs">
                       Place Order
                     </Button>

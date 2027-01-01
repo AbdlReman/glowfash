@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import { CJ_PRODUCTS } from "@/data/cj-catalog";
 import categoryA from "@/images/category-a.jpg";
 import categoryB from "@/images/category-b.jpg";
 import categoryC from "@/images/category-c.jpg";
@@ -42,24 +43,38 @@ export interface ProductColor {
   hex: string;
 }
 
+export type ProductImage = StaticImageData | string;
+
+export interface ProductVariant {
+  label: string;
+  image?: string;
+  stock: number;
+  available: boolean;
+}
+
 export interface Product {
   id: number;
+  slug?: string;
   name: string;
   rating: number;
   reviewsCount: number;
   price: string;
   numericPrice: number;
+  compareAtPrice?: number;
   category: string;
   brand: string;
   inStock: boolean;
   stock: number;
+  usStock?: number;
+  variants?: ProductVariant[];
   sku: string;
   colors: ProductColor[];
   sizes: string[];
+  material?: string;
   shortDesc: string;
   description: string;
-  image: StaticImageData;
-  gallery: StaticImageData[];
+  image: ProductImage;
+  gallery: ProductImage[];
 }
 
 export interface CategoryFilter {
@@ -153,44 +168,45 @@ export function getSizeGuide(category: string): SizeGuide {
 }
 
 export function getProductAvailability(product: Product) {
-  if (product.stock <= 0) {
+  if (product.stock <= 0 || !product.inStock) {
     return "Out of Stock";
+  }
+
+  if (typeof product.usStock === "number" && product.usStock < 10) {
+    return `Only ${product.usStock} left`;
   }
 
   return `${product.stock} In Stock`;
 }
 
+export function getProductHref(product: Pick<Product, "id" | "slug">) {
+  return product.slug ? `/product/${product.slug}` : `/shop/${product.id}`;
+}
+
+export function getProductImageSrc(image: ProductImage) {
+  return typeof image === "string" ? image : image.src;
+}
+
+export function formatCompareAtPrice(product: Product) {
+  if (!product.compareAtPrice || product.compareAtPrice <= product.numericPrice) {
+    return null;
+  }
+
+  return `$${product.compareAtPrice.toFixed(2)}`;
+}
+
 export const SHOP_CATEGORIES: ShopCategory[] = [
-  { label: "Necklaces", count: "12 Items", href: "/shop?category=necklaces", image: categoryA },
-  { label: "Earrings", count: "18 Items", href: "/shop?category=earrings", image: categoryB },
+  { label: "Necklaces", count: "7 Items", href: "/shop?category=necklaces", image: categoryA },
+  { label: "Earrings", count: "8 Items", href: "/shop?category=earrings", image: categoryB },
   { label: "Bracelets", count: "8 Items", href: "/shop?category=bracelets", image: categoryC },
-  { label: "Rings", count: "15 Items", href: "/shop?category=rings", image: categoryD },
-];
-
-export const CATEGORY_FILTERS: CategoryFilter[] = [
-  { id: "all", label: "All categories", count: 16 },
-  { id: "bracelets", label: "Bracelets", count: 4 },
-  { id: "earrings", label: "Earrings", count: 4 },
-  { id: "rings", label: "Rings", count: 4 },
-  { id: "necklaces", label: "Necklaces", count: 3 },
-  { id: "charms", label: "Charms", count: 1 },
-];
-
-export const BRAND_FILTERS: string[] = [
-  "Guess",
-  "Chopard",
-  "Graff",
-  "Chaumet",
-  "Bvlgari",
-  "Boucheron",
-  "Harry Winston",
+  { label: "Rings", count: "4 Items", href: "/shop?category=rings", image: categoryD },
 ];
 
 
 export const CARE_INSTRUCTIONS =
   "Store pieces in a soft pouch away from moisture. Wipe gently with a lint-free cloth after wear. Avoid contact with perfume, lotion, and harsh chemicals to preserve the finish.";
 
-export const PRODUCTS: Product[] = [
+const CATALOG_PRODUCTS: Product[] = [
   {
     id: 1,
     name: "Birthstone Diamond Bracelet",
@@ -495,6 +511,32 @@ export const PRODUCTS: Product[] = [
     image: PRODUCT_IMAGES[14],
     gallery: [PRODUCT_IMAGES[14]],
   },
+];
+
+export const PRODUCTS: Product[] = [...CJ_PRODUCTS, ...CATALOG_PRODUCTS];
+
+function countByCategory(category: string) {
+  return PRODUCTS.filter((product) => product.category === category).length;
+}
+
+export const CATEGORY_FILTERS: CategoryFilter[] = [
+  { id: "all", label: "All categories", count: PRODUCTS.length },
+  { id: "bracelets", label: "Bracelets", count: countByCategory("bracelets") },
+  { id: "earrings", label: "Earrings", count: countByCategory("earrings") },
+  { id: "rings", label: "Rings", count: countByCategory("rings") },
+  { id: "necklaces", label: "Necklaces", count: countByCategory("necklaces") },
+  { id: "charms", label: "Charms", count: countByCategory("charms") },
+];
+
+export const BRAND_FILTERS: string[] = [
+  "Glowfash",
+  "Guess",
+  "Chopard",
+  "Graff",
+  "Chaumet",
+  "Bvlgari",
+  "Boucheron",
+  "Harry Winston",
 ];
 
 export const STOCK_FILTERS: StockFilter[] = [

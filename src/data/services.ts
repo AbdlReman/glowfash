@@ -17,7 +17,7 @@ export const SERVICES_VALUES: ServiceValue[] = [
   },
   {
     icon: Returns,
-    title: "21 Day Returns",
+    title: "30 Day Returns",
     description: "Within 30 days for an exchange.",
   },
   {

@@ -19,8 +19,8 @@ type CartItem = {
 };
 
 const INITIAL_ITEMS: CartItem[] = [
-  { product: PRODUCTS[6], variant: "18k Yellow Gold, Size 6", quantity: 1 },
-  { product: PRODUCTS[1], variant: "Rose Gold, Size 7", quantity: 1 },
+  { product: PRODUCTS.find((product) => product.id === 1) ?? PRODUCTS[0], variant: "18k Yellow Gold, Size 6", quantity: 1 },
+  { product: PRODUCTS.find((product) => product.id === 2) ?? PRODUCTS[1], variant: "Rose Gold, Size 7", quantity: 1 },
 ];
 
 type OrderTrackingProps = {

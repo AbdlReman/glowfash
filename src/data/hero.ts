@@ -28,7 +28,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 2,
     subtitle: "Simple & Elegant",
-    title: "The Radiance of Fine Gold, Redefined",
+    title: "The Radiance of Gold Tone, Redefined",
     description: "A reflection of timeless grace designed for the modern woman.",
     buttonText: "Shop This Collection",
     buttonHref: "/shop",
@@ -38,7 +38,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 3,
     subtitle: "Simple & Elegant",
-    title: "Pure Gold, Timeless Grace",
+    title: "Gold Plated, Timeless Grace",
     description: "Designed to bring effortless sophistication to your everyday style.",
     buttonText: "Shop Now",
     buttonHref: "/shop",

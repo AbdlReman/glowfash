@@ -27,8 +27,8 @@ type ShoppingCartProps = {
 
 export function ShoppingCart({ gap = "default", className }: ShoppingCartProps) {
   const [items, setItems] = useState<CartItem[]>([
-    { product: PRODUCTS[6], variant: "18k Yellow Gold, Size 6", quantity: 1 },
-    { product: PRODUCTS[1], variant: "Rose Gold, Size 7", quantity: 1 },
+    { product: PRODUCTS.find((product) => product.id === 1) ?? PRODUCTS[0], variant: "18k Yellow Gold, Size 6", quantity: 1 },
+    { product: PRODUCTS.find((product) => product.id === 2) ?? PRODUCTS[1], variant: "Rose Gold, Size 7", quantity: 1 },
   ]);
   const [coupon, setCoupon] = useState<string>("");
   const [freeShipping, setFreeShipping] = useState<boolean>(true);

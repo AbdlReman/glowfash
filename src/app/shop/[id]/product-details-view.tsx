@@ -39,15 +39,16 @@ import {
   TabsContent,
 } from "@/components/ui/tabs";
 import {
-  PRODUCTS,
   RELATED_PRODUCTS,
   CARE_INSTRUCTIONS,
+  formatCompareAtPrice,
   getProductAvailability,
   Product,
 } from "@/data/shop";
 
 interface ProductDetailsViewProps {
-  productId: number;
+  product: Product;
+  relatedProducts?: Product[];
 }
 
 function formatCategory(category: string) {
@@ -55,16 +56,17 @@ function formatCategory(category: string) {
 }
 
 export default function ProductDetailsView({
-  productId,
+  product,
+  relatedProducts = RELATED_PRODUCTS,
 }: ProductDetailsViewProps) {
-  const product: Product =
-    PRODUCTS.find((p) => p.id === productId) || PRODUCTS[0];
   const colorHexes = product.colors.map((color) => color.hex);
-  const inStock = product.stock > 0;
+  const inStock = product.inStock && product.stock > 0;
+  const variantLabels = product.variants?.map((variant) => variant.label) ?? [];
+  const sizeOptions = variantLabels.length > 0 ? variantLabels : product.sizes;
 
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [selectedColor, setSelectedColor] = useState(colorHexes[0]);
-  const [selectedSize, setSelectedSize] = useState(product.sizes[0]);
+  const [selectedSize, setSelectedSize] = useState(sizeOptions[0]);
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("details");
   const [wishlisted, setWishlisted] = useState(false);
@@ -103,7 +105,7 @@ export default function ProductDetailsView({
           <div className="column-12 lg:column-6">
             <ScrollReveal mode="fade" direction="bottom" delay={100} className="flex flex-col gap-6" >
               <div className="relative w-full aspect-square overflow-hidden bg-primary-lighter">
-                <Image src={selectedImage} priority alt={product.name} className="object-cover object-center h-full w-full transition-opacity duration-300" />
+                <Image src={selectedImage} fill priority alt={product.name} className="object-cover object-center h-full w-full transition-opacity duration-300" />
               </div>
 
               {thumbnailImages.length > 1 && (
@@ -117,7 +119,7 @@ export default function ProductDetailsView({
                       const isSelected = selectedImageIndex === idx;
                       return (
                         <button key={idx} type="button" onClick={() => setSelectedImageIndex(idx)} className={cn("relative aspect-square w-30.5 p-1.25 overflow-hidden border transition-all cursor-pointer shrink", isSelected ? "border-primary" : "border-transparent")} >
-                          <Image src={img} alt={`${product.name} view ${idx + 1}`} className="object-cover object-center h-full w-full" />
+                          <Image src={img} fill alt={`${product.name} view ${idx + 1}`} className="object-cover object-center h-full w-full" />
                         </button>
                       );
                     })}
@@ -205,7 +207,7 @@ export default function ProductDetailsView({
                     Size:
                   </span>
                   <div className="flex flex-col gap-2">
-                    <SizeSelector sizes={product.sizes} value={selectedSize} onChange={setSelectedSize} />
+                    <SizeSelector sizes={sizeOptions} value={selectedSize} onChange={setSelectedSize} />
                     <button
                       type="button"
                       onClick={() => setSizeGuideOpen(true)}
@@ -230,8 +232,15 @@ export default function ProductDetailsView({
 
               {/* Price + CTAs */}
               <div className="bg-[#FCF8F2] p-5 sm:p-6 mb-6 flex flex-col gap-4">
-                <div className="text-3xl sm:text-[2rem] font-semibold text-darker tracking-tight">
-                  {product.price}
+                <div className="flex items-baseline gap-3">
+                  <div className="text-3xl sm:text-[2rem] font-semibold text-darker tracking-tight">
+                    {product.price}
+                  </div>
+                  {formatCompareAtPrice(product) && (
+                    <span className="text-lg text-dark/40 line-through">
+                      {formatCompareAtPrice(product)}
+                    </span>
+                  )}
                 </div>
 
                 <label className="flex items-start gap-2 text-xs text-dark/75 cursor-pointer self-start">
@@ -268,9 +277,14 @@ export default function ProductDetailsView({
                 </button>
               </div>
 
-              <p className="text-sm text-body leading-relaxed mb-6">
+              <p className="text-sm text-body leading-relaxed mb-3">
                 {product.shortDesc}
               </p>
+              {product.material && (
+                <p className="text-sm text-darker font-medium mb-6">
+                  Material: {product.material}
+                </p>
+              )}
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-dark/60 border-t border-darker/10 pt-5">
                 <span className="font-semibold text-darker tracking-[0.14em] uppercase">
@@ -354,6 +368,7 @@ export default function ProductDetailsView({
                           ["Product Code", product.sku],
                           ["Reference", product.sku],
                           ["Type", formatCategory(product.category)],
+                          ...(product.material ? ([["Material", product.material]] as const) : []),
                           ["Color", product.colors.map((color) => color.name).join(", ")],
                           ["Condition", "New"],
                           ["Availability", getProductAvailability(product)],
@@ -411,7 +426,7 @@ export default function ProductDetailsView({
           </ScrollReveal>
 
           <div className="row g-6">
-            {RELATED_PRODUCTS.map((item, index) => (
+            {relatedProducts.map((item, index) => (
               <div key={item.id} className="column-12 sm:column-6 lg:column-3">
                 <ScrollReveal mode="fade" direction="bottom" className={getDelayClass(index, DELAY_50, [3, -1])}>
                   <ProductCard product={item} showReviews onAddToCart={() => setCartOpen(true)}

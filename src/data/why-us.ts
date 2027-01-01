@@ -5,16 +5,16 @@ export interface WhyUsFeature {
 
 export const ART_OF_GOLD: WhyUsFeature[] = [
   {
-    title: "Pure 22K & 18K Hallmark Gold",
-    text: "Certified purity that shines through generations.",
+    title: "18K Gold Plated, Tarnish-Resistant",
+    text: "Long-lasting gold finish on hypoallergenic stainless steel.",
   },
   {
-    title: "Handcrafted Precision",
-    text: "Hours of intricate detailing by master goldsmiths.",
+    title: "Refined Finish",
+    text: "Careful detailing for a polished, ready-to-wear look.",
   },
   {
-    title: "Sustainable Artistry",
-    text: "Ethically sourced gold crafted with zero-compromise quality.",
+    title: "Everyday Comfort",
+    text: "Lightweight pieces designed for daily wear and easy styling.",
   },
 ];
 

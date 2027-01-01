@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { Cross, Search, ArrowRight } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { PRODUCTS } from "@/data/shop";
+import { PRODUCTS, getProductHref, type Product } from "@/data/shop";
 import ctaA from "@/images/cta-a.jpg";
 import {
   Modal,
@@ -19,6 +19,7 @@ import {
 interface SearchModalProps {
   open: boolean;
   onClose: () => void;
+  products?: Product[];
 }
 
 const POPULAR_SEARCHES = ["Diamond", "Pearl", "Gold", "Ring", "Earrings", "Chopard"];
@@ -30,7 +31,7 @@ const BROWSE_CATEGORIES = [
   { label: "Rings", cat: "rings" },
 ];
 
-export default function SearchModal({ open, onClose }: SearchModalProps) {
+export default function SearchModal({ open, onClose, products = PRODUCTS }: SearchModalProps) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
@@ -48,11 +49,11 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
   const searchResults = useMemo(() => {
     if (!query.trim()) return [];
     const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    return PRODUCTS.filter((p) => {
+    return products.filter((p) => {
       const searchableText = `${p.name} ${p.category} ${p.brand} ${p.price}`.toLowerCase();
       return tokens.every((token) => searchableText.includes(token));
     });
-  }, [query]);
+  }, [query, products]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -103,7 +104,7 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
 
                 <div className="flex flex-col gap-4">
                   {searchResults.slice(0, 4).map((product) => (
-                    <Link key={product.id} href={`/shop/${product.id}`} onClick={onClose} className="flex items-center justify-between gap-4 transition-colors group cursor-pointer">
+                    <Link key={product.id} href={getProductHref(product)} onClick={onClose} className="flex items-center justify-between gap-4 transition-colors group cursor-pointer">
                       <div className="flex items-center gap-4 min-w-0">
                         <div className="relative size-14 sm:size-16 overflow-hidden bg-white border border-darker/10 shrink-0">
                           <Image src={product.image} fill alt={product.name} className="object-cover object-center group-hover:scale-105 transition-transform" />

@@ -25,7 +25,7 @@ import {
 
 import { NAV_ITEMS, DASHBOARD_STATS, type AccountTab } from "@/data/account";
 
-const ORDER_PRODUCT = PRODUCTS[6];
+const ORDER_PRODUCT = PRODUCTS.find((product) => product.id === 1) ?? PRODUCTS[0];
 
 type AccountDashboardProps = {
   gap?: "default" | "top" | "bottom" | "none";

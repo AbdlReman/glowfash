@@ -23,7 +23,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     stars: 5,
     quote:
-      "From sketch to final piece, the AURA team made the bespoke process effortless. Worth every appointment.",
+      "From the first look to the final piece, the Glowfash team made ordering effortless. Worth every visit.",
     avatar: avatarB,
     name: "Daniel K.",
     role: "Verified Buyer",

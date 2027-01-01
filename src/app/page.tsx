@@ -8,6 +8,7 @@ import ServicesValue from "@/components/sections/services-value";
 import WhyUs from "@/components/sections/why-us";
 import { createPageMetadata } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+import { getPublicProducts } from "@/lib/catalog";
 
 export const metadata = createPageMetadata({
   absoluteTitle: SITE_TITLE,
@@ -15,13 +16,16 @@ export const metadata = createPageMetadata({
   path: "/",
 });
 
-export default function Home() {
+export default async function Home() {
+  const products = await getPublicProducts();
+  const featured = products.filter((product) => product.slug).slice(0, 4);
+
   return (
     <React.Fragment>
       <Hero2 />
       <main className="relative grow flex flex-col overflow-x-hidden">
         <Categories promo={true} />
-        <FeaturedProducts />
+        <FeaturedProducts products={featured} />
         <WhyUs />
         <CTA />
         <Blog gap="top" />

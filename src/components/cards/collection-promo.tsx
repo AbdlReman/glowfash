@@ -24,7 +24,7 @@ export default function CollectionPromo({ className }: CollectionPromoProps) {
               LUXURY COLLECTION
             </h3>
             <p className="text-body text-base lg:text-lg leading-relaxed mb-3 md:mb-6 lg:mb-8">
-              We will bring the breathe of our experience and industry knowledge to help you succeed
+              Discover gold-tone jewelry with a lasting finish, made for everyday wear and special occasions.
             </p>
             <Button variant="outline-dark" size="lg" nativeButton={false} render={<Link href="/about" />}>
               Read More

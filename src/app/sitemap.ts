@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const productPages: MetadataRoute.Sitemap = PRODUCTS.map((product) => ({
-    url: absoluteUrl(`/shop/${product.id}`),
+    url: absoluteUrl(product.slug ? `/product/${product.slug}` : `/shop/${product.id}`),
     lastModified: now,
     changeFrequency: "weekly",
     priority: 0.8,

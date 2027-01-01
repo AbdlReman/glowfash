@@ -4,6 +4,7 @@ import ShopCatalog from "@/components/sections/shop-catalog";
 import ServicesValue from "@/components/sections/services-value";
 import JsonLd from "@/components/seo/json-ld";
 import { breadcrumbJsonLd, createPageMetadata } from "@/lib/seo";
+import { getPublicProducts } from "@/lib/catalog";
 
 export const metadata = createPageMetadata({
   title: "Shop Jewelry",
@@ -12,12 +13,14 @@ export const metadata = createPageMetadata({
   path: "/shop",
 });
 
-function ShopView() {
+async function ShopView() {
+  const products = await getPublicProducts();
+
   return (
     <React.Fragment>
       <PageHeader heading="Shop" breadcrumb={[ { label: "Home", href: "/" }, { label: "Shop" }, ]}/>
       <main className="relative grow flex flex-col overflow-x-hidden">
-        <ShopCatalog gap="top" />
+        <ShopCatalog gap="top" products={products} />
         <ServicesValue />
       </main>
     </React.Fragment>

@@ -10,6 +10,7 @@ import {
   CATEGORY_FILTERS,
   BRAND_FILTERS,
   STOCK_FILTERS,
+  type Product,
 } from "@/data/shop";
 import CartModal from "@/components/modals/cart-modal";
 import ProductCard from "@/components/cards/product-card";
@@ -23,7 +24,7 @@ import { Offcanvas } from "@/components/ui/offcanvas";
 import { Section, SectionContent } from "@/components/layout/section";
 
 const ITEMS_PER_PAGE = 6;
-const PRICE_MIN = 50;
+const PRICE_MIN = 20;
 const PRICE_MAX = 2000;
 
 function SidebarHeading({ children }: { children: ReactNode }) {
@@ -47,6 +48,7 @@ type FilterFieldsProps = {
   onBrandToggle: (brand: string) => void;
   selectedStock: string[];
   onStockToggle: (id: string) => void;
+  stockCounts: Record<string, number>;
   showReset: boolean;
   onReset: () => void;
 };
@@ -64,6 +66,7 @@ function FilterFields({
   onBrandToggle,
   selectedStock,
   onStockToggle,
+  stockCounts,
   showReset,
   onReset,
 }: FilterFieldsProps) {
@@ -113,7 +116,7 @@ function FilterFields({
         <ul className="flex flex-col gap-3.5">
           {STOCK_FILTERS.map((stock) => (
             <li key={stock.id}>
-              <Checkbox checked={selectedStock.includes(stock.id)} count={stock.count} onCheckedChange={() => onStockToggle(stock.id)}>
+              <Checkbox checked={selectedStock.includes(stock.id)} count={stockCounts[stock.id] || 0} onCheckedChange={() => onStockToggle(stock.id)}>
                 {stock.label}
               </Checkbox>
             </li>
@@ -132,9 +135,10 @@ function FilterFields({
 type ShopCatalogProps = {
   gap?: "default" | "top" | "bottom" | "none";
   className?: string;
+  products?: Product[];
 };
 
-export default function ShopCatalog({ gap = "default", className }: ShopCatalogProps) {
+export default function ShopCatalog({ gap = "default", className, products = PRODUCTS }: ShopCatalogProps) {
   const searchParams = useSearchParams();
   const categoryQuery = searchParams.get("category");
   const searchQueryParam = searchParams.get("search");
@@ -215,7 +219,7 @@ export default function ShopCatalog({ gap = "default", className }: ShopCatalogP
 
   // Dynamically compute category item counts based on search & other active filters
   const dynamicCategoryCounts = useMemo(() => {
-    let base = [...PRODUCTS];
+    let base = [...products];
 
     if (searchQuery.trim()) {
       const tokens = searchQuery.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -250,11 +254,11 @@ export default function ShopCatalog({ gap = "default", className }: ShopCatalogP
     });
 
     return counts;
-  }, [searchQuery, selectedBrands, selectedStock, priceRange]);
+  }, [products, searchQuery, selectedBrands, selectedStock, priceRange]);
 
   // Combined Filtered & Sorted Products (Search + Category + Brand + Stock + Price)
   const filteredProducts = useMemo(() => {
-    let result = [...PRODUCTS];
+    let result = [...products];
 
     // 1. Search Query Filter (Multi-word token matching)
     if (searchQuery.trim()) {
@@ -311,7 +315,7 @@ export default function ShopCatalog({ gap = "default", className }: ShopCatalogP
     }
 
     return result;
-  }, [searchQuery, selectedCategory, selectedBrands, selectedStock, priceRange, sortBy]);
+  }, [products, searchQuery, selectedCategory, selectedBrands, selectedStock, priceRange, sortBy]);
 
   const {
     items: paginatedProducts,
@@ -329,6 +333,11 @@ export default function ShopCatalog({ gap = "default", className }: ShopCatalogP
     setCurrentPage(page);
     gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+
+  const stockCounts = useMemo(() => ({
+    instock: products.filter((product) => product.inStock && product.stock > 0).length,
+    outofstock: products.filter((product) => !product.inStock || product.stock <= 0).length,
+  }), [products]);
 
   const isAnyFilterActive =
     searchQuery.trim() !== "" ||
@@ -365,6 +374,7 @@ export default function ShopCatalog({ gap = "default", className }: ShopCatalogP
     onBrandToggle: toggleBrand,
     selectedStock,
     onStockToggle: toggleStock,
+    stockCounts,
     showReset: isAnyFilterActive,
     onReset: resetFilters,
   };

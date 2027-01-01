@@ -7,6 +7,7 @@ import JsonLd from "@/components/seo/json-ld";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { organizationJsonLd } from "@/lib/seo";
 import { GTM_ID, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { getPublicProducts } from "@/lib/catalog";
 import "@/css/globals.css";
 
 const montserrat = Montserrat({
@@ -71,11 +72,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const products = await getPublicProducts();
+
   return (
     <html lang="en" className={`${montserrat.variable} ${outfit.variable} h-full antialiased`}>
       <body suppressHydrationWarning={true} className={`${montserrat.className} prose-heading:text- min-h-full flex flex-col text-body`}>
@@ -90,7 +93,7 @@ export default function RootLayout({
         </noscript>
         <JsonLd data={organizationJsonLd()} />
         <TooltipProvider>
-          <Navbar />
+          <Navbar products={products} />
           {children}
           <Footer />
         </TooltipProvider>

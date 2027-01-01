@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "cj:seed": "tsx --conditions=react-server scripts/cj-seed.ts",
+    "cj:sync": "tsx --conditions=react-server scripts/cj-sync.ts",
+    "cj:import": "tsx --conditions=react-server scripts/cj-import.ts",
+    "cj:search": "tsx --conditions=react-server scripts/cj-search.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -16,9 +20,11 @@
     "embla-carousel-fade": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
     "gsap": "^3.15.0",
+    "mongodb": "^8.0.0",
     "next": "16.3.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "server-only": "^0.0.1",
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
@@ -32,6 +38,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
     "tailwindcss": "^4",
+    "tsx": "^4.23.18",
     "typescript": "^5"
   },
   "allowScripts": {

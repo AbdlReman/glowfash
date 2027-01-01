@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 
 import { Search, ChevronDown, CartAlt } from "@/components/icons";
 import { NAV_ITEMS } from "@/data/navbar";
+import type { Product } from "@/data/shop";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import logo from "@/images/logo2x.png";
 import AuthModal from "@/components/modals/auth-modal";
@@ -394,7 +395,7 @@ function HamBurgerIcon({ open, setOpen, className }: { open: boolean; setOpen: (
 /* ─────────────────────────────────────────────
    Menubar – top-level shell
    ───────────────────────────────────────────── */
-export default function Menubar() {
+export default function Menubar({ products }: { products?: Product[] }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [placeholderHeight, setPlaceholderHeight] = useState(0);
@@ -527,7 +528,7 @@ export default function Menubar() {
           </div>
         </nav>
       </aside>
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)}
+      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} products={products}
       />
       <AuthModal open={authOpen} initialMode={authMode} onClose={() => setAuthOpen(false)}
       />

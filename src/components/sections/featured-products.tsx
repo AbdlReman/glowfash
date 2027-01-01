@@ -6,18 +6,19 @@ import { cn } from "@/lib/utils";
 import { ScrollReveal, getDelayClass } from "@/components/ui/scroll-reveal";
 import { Section, SectionHead, SectionContent } from "@/components/layout/section";
 import ProductCard from "@/components/cards/product-card";
-import { PRODUCTS } from "@/data/shop";
+import { PRODUCTS, type Product } from "@/data/shop";
 import CartModal from "@/components/modals/cart-modal";
 import patternBgA from "@/images/decoration/pattern-bg-a.png";
 
-const FEATURED_PRODUCTS = PRODUCTS.slice(0, 4);
+const FEATURED_PRODUCTS = PRODUCTS.filter((product) => product.slug).slice(0, 4);
 
 type FeaturedProductsProps = {
   gap?: "default" | "top" | "bottom" | "none";
   className?: string;
+  products?: Product[];
 };
 
-export default function FeaturedProducts({ gap = "default", className }: FeaturedProductsProps) {
+export default function FeaturedProducts({ gap = "default", className, products = FEATURED_PRODUCTS }: FeaturedProductsProps) {
   const [cartOpen, setCartOpen] = useState(false);
 
   return (
@@ -47,7 +48,7 @@ export default function FeaturedProducts({ gap = "default", className }: Feature
         <SectionContent>
           <div className="container">
             <div className="row g-6">
-              {FEATURED_PRODUCTS.map((product, index) => (
+              {products.map((product, index) => (
                 <div key={product.id} className="column-12 sm:column-6 xl:column-3">
                   <ScrollReveal mode="fade" direction="bottom" className={cn("h-full", getDelayClass(index))} >
                     <ProductCard product={product} onAddToCart={() => setCartOpen(true)} />

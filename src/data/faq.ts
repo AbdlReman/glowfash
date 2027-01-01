@@ -20,7 +20,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "How do I track the status of my order?",
         answer:
-          "Once your order is placed, you will receive a confirmation email with a unique tracking link. You can also view real-time updates on your order progress through your AURA account dashboard.",
+          "Once your order is placed, you will receive a confirmation email with a unique tracking link. You can also view real-time updates on your order progress through your Glowfash account dashboard.",
       },
       {
         question: "Can I modify or cancel my order after placing it?",
@@ -43,7 +43,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: "Is my shipment insured during transit?",
         answer:
-          "Yes, every AURA delivery is 100% insured from our vault to your doorstep. We take full responsibility for your package until it is safely received and signed for.",
+          "Yes, every Glowfash delivery is 100% insured from our vault to your doorstep. We take full responsibility for your package until it is safely received and signed for.",
       },
       {
         question: "Will I need to sign for my package upon arrival?",

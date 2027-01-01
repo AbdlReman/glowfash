@@ -12,7 +12,7 @@ import {
   ModalContent,
 } from "@/components/ui/modal";
 
-const CART_PRODUCT = PRODUCTS[6];
+const CART_PRODUCT = PRODUCTS.find((product) => product.id === 1) ?? PRODUCTS[0];
 
 interface OrderSuccessModalProps {
   open: boolean;

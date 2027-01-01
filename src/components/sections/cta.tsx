@@ -32,7 +32,7 @@ export default function CTA({ gap = "none", className }: CTAProps) {
                 </ScrollReveal>
                 <ScrollReveal mode="fade" direction="bottom" delay={200}>
                   <p className="text-body text-base md:text-lg font-normal leading-relaxed mb-6 lg:mb-8">
-                    Jewelry Is Favored By Both Men And Women Because It Shows Luxury &amp; Class; Own Aesthetic Taste, Affirming Position...
+                    Discover polished jewelry designed to add a refined finish to everyday looks and evening outfits.
                   </p>
                 </ScrollReveal>
                 <ScrollReveal mode="fade" direction="bottom" delay={300}>
