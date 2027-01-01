@@ -3,11 +3,20 @@ import { syncAll } from "@/lib/cj-sync";
 
 export const maxDuration = 60;
 
-export async function GET(request: Request) {
-  const secret = process.env.CRON_SECRET;
+function isAuthorized(request: Request) {
+  const secrets = [process.env.CRONJOB_API_KEY, process.env.CRON_SECRET].filter(
+    (value): value is string => Boolean(value)
+  );
   const auth = request.headers.get("authorization");
+  const headerKey = request.headers.get("x-cronjob-api-key");
 
-  if (!secret || auth !== `Bearer ${secret}`) {
+  return secrets.some(
+    (secret) => auth === `Bearer ${secret}` || headerKey === secret
+  );
+}
+
+export async function GET(request: Request) {
+  if (!isAuthorized(request)) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
 
