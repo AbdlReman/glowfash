@@ -71,6 +71,8 @@ export interface Product {
   colors: ProductColor[];
   sizes: string[];
   material?: string;
+  optionLabel?: string;
+  shipsIn?: string;
   shortDesc: string;
   description: string;
   image: ProductImage;
@@ -87,7 +89,7 @@ export interface ShopCategory {
   label: string;
   count: string;
   href: string;
-  image: StaticImageData;
+  image: ProductImage;
 }
 
 export interface StockFilter {
@@ -161,6 +163,40 @@ export const SIZE_GUIDES: Record<string, SizeGuide> = {
     columns: ["Size", "Fit"],
     rows: [["One Size", "Fits standard charm bracelets and chains"]],
   },
+  anklets: {
+    title: "Anklet Size Guide",
+    hint: "Anklets are sold as one size with a comfortable everyday fit.",
+    columns: ["Size", "Fit"],
+    rows: [["One Size", "Standard anklet length"]],
+  },
+  sets: {
+    title: "Set Size Guide",
+    hint: "Jewelry sets include matching pieces sold together. Rings follow US sizes 5 through 9 when a ring is included.",
+    columns: ["Piece", "Fit"],
+    rows: [
+      ["Necklace / choker", "Adjustable or one size"],
+      ["Earrings", "Standard pierced fit"],
+      ["Ring", "US sizes 5-9"],
+    ],
+  },
+  "hair-accessories": {
+    title: "Hair Accessory Size Guide",
+    hint: "Hair clips are one size and designed for everyday styling.",
+    columns: ["Size", "Fit"],
+    rows: [["One Size", "Standard hair clip fit"]],
+  },
+  watches: {
+    title: "Watch Size Guide",
+    hint: "These watches have a jewelry-style bracelet strap made for a comfortable wrist fit.",
+    columns: ["Size", "Fit"],
+    rows: [["One Size", "Adjustable bracelet strap"]],
+  },
+  accessories: {
+    title: "Accessory Size Guide",
+    hint: "This accessory is one size.",
+    columns: ["Size", "Fit"],
+    rows: [["One Size", "Standard size"]],
+  },
 };
 
 export function getSizeGuide(category: string): SizeGuide {
@@ -186,8 +222,12 @@ export function getProductAvailability(product: Product) {
     return "Out of Stock";
   }
 
-  if (typeof product.usStock === "number" && product.usStock < 10) {
-    return `Only ${product.usStock} left`;
+  if (product.stock < 10) {
+    return `Only ${product.stock} left`;
+  }
+
+  if (product.stock > 50) {
+    return "In Stock";
   }
 
   return `${product.stock} In Stock`;
@@ -209,11 +249,16 @@ export function formatCompareAtPrice(product: Product) {
   return `$${product.compareAtPrice.toFixed(2)}`;
 }
 
-export const SHOP_CATEGORIES: ShopCategory[] = [
-  { label: "Necklaces", count: "7 Items", href: "/shop?category=necklaces", image: categoryA },
-  { label: "Earrings", count: "8 Items", href: "/shop?category=earrings", image: categoryB },
-  { label: "Bracelets", count: "8 Items", href: "/shop?category=bracelets", image: categoryC },
-  { label: "Rings", count: "4 Items", href: "/shop?category=rings", image: categoryD },
+const SHOP_CATEGORY_DEFS: Array<Omit<ShopCategory, "count"> & { id: string }> = [
+  { id: "necklaces", label: "Necklaces", href: "/shop?category=necklaces", image: categoryA },
+  { id: "earrings", label: "Earrings", href: "/shop?category=earrings", image: categoryB },
+  { id: "bracelets", label: "Bracelets", href: "/shop?category=bracelets", image: categoryC },
+  { id: "rings", label: "Rings", href: "/shop?category=rings", image: categoryD },
+  { id: "anklets", label: "Anklets", href: "/shop?category=anklets", image: "/products/double-heart-anklet.jpg" },
+  { id: "sets", label: "Sets", href: "/shop?category=sets", image: "/products/zircon-gem-jewelry-set.jpg" },
+  { id: "hair-accessories", label: "Hair Accessories", href: "/shop?category=hair-accessories", image: "/products/pearl-tassel-hair-clip.jpg" },
+  { id: "watches", label: "Watches", href: "/shop?category=watches", image: "/products/vintage-oval-gold-watch.jpg" },
+  { id: "accessories", label: "Accessories", href: "/shop?category=accessories", image: "/products/gold-jewelry-tray.jpg" },
 ];
 
 
@@ -533,12 +578,26 @@ function countByCategory(category: string) {
   return PRODUCTS.filter((product) => product.category === category).length;
 }
 
+function formatItemCount(count: number) {
+  return `${count} ${count === 1 ? "Item" : "Items"}`;
+}
+
+export const SHOP_CATEGORIES: ShopCategory[] = SHOP_CATEGORY_DEFS.map(({ id, ...category }) => ({
+  ...category,
+  count: formatItemCount(countByCategory(id)),
+}));
+
 export const CATEGORY_FILTERS: CategoryFilter[] = [
   { id: "all", label: "All categories", count: PRODUCTS.length },
   { id: "bracelets", label: "Bracelets", count: countByCategory("bracelets") },
   { id: "earrings", label: "Earrings", count: countByCategory("earrings") },
   { id: "rings", label: "Rings", count: countByCategory("rings") },
   { id: "necklaces", label: "Necklaces", count: countByCategory("necklaces") },
+  { id: "anklets", label: "Anklets", count: countByCategory("anklets") },
+  { id: "sets", label: "Sets", count: countByCategory("sets") },
+  { id: "hair-accessories", label: "Hair Accessories", count: countByCategory("hair-accessories") },
+  { id: "watches", label: "Watches", count: countByCategory("watches") },
+  { id: "accessories", label: "Accessories", count: countByCategory("accessories") },
   { id: "charms", label: "Charms", count: countByCategory("charms") },
 ];
 

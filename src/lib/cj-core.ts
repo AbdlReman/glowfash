@@ -37,7 +37,7 @@ async function waitForRateLimit() {
 
 async function parseCjResponse<T>(response: Response): Promise<T> {
   const payload = (await response.json()) as CjResponse<T>;
-  if (!payload.result) {
+  if (payload.result === false || (payload.result == null && payload.code !== 200)) {
     console.error("CJ API error", {
       code: payload.code,
       message: payload.message,
@@ -167,26 +167,62 @@ export async function getProduct(query: {
   pid?: string;
   productSku?: string;
   variantSku?: string;
-}) {
-  const params = new URLSearchParams({ countryCode: "US" });
+}): Promise<CjProduct | null> {
+  const params = new URLSearchParams();
   if (query.pid) params.set("pid", query.pid);
   else if (query.productSku) params.set("productSku", query.productSku);
   else if (query.variantSku) params.set("variantSku", query.variantSku);
 
   try {
     const data = await cjFetch<CjProduct | null>(`/product/query?${params.toString()}`);
-    if (data?.pid) return data;
+    if (data?.pid) return withInventories(data);
   } catch (error) {
-    if (!query.productSku || query.variantSku || query.pid) {
-      throw error;
-    }
+    if (query.variantSku) throw error;
+    if (!query.productSku && !query.pid) throw error;
   }
 
-  if (query.productSku && !query.variantSku && !query.pid) {
+  if (query.pid && query.productSku) {
+    const bySku = await getProduct({ productSku: query.productSku });
+    if (bySku) return bySku;
+  }
+
+  if (query.productSku && !query.variantSku) {
     return getProduct({ variantSku: query.productSku });
   }
 
   return null;
+}
+
+interface CjPidInventory {
+  variantInventories?: Array<{
+    vid: string;
+    inventory?: CjInventory[];
+  }>;
+}
+
+async function withInventories(product: CjProduct) {
+  const hasInventory = (product.variants ?? []).some((variant) =>
+    (variant.inventories ?? []).some((item) => (item.totalInventory ?? 0) > 0)
+  );
+  if (hasInventory) return product;
+
+  try {
+    const stock = await cjFetch<CjPidInventory>(
+      `/product/stock/getInventoryByPid?pid=${encodeURIComponent(product.pid)}`
+    );
+    const byVid = new Map(
+      (stock.variantInventories ?? []).map((item) => [item.vid, item.inventory ?? []])
+    );
+    return {
+      ...product,
+      variants: (product.variants ?? []).map((variant) => ({
+        ...variant,
+        inventories: byVid.get(variant.vid) ?? variant.inventories,
+      })),
+    };
+  } catch {
+    return product;
+  }
 }
 
 export async function searchProducts(keyword: string, page = 1) {

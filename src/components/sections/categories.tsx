@@ -41,8 +41,8 @@ export default function Categories({ gap = "default", promo = false, className }
             {SHOP_CATEGORIES.map((cat, index) => (
               <div key={index} className="column-12 sm:column-6 lg:column-3">
                 <ScrollReveal mode="fade" direction="bottom" className={cn("group overflow-hidden", getDelayClass(index))} >
-                  <Link href={cat.href} className="relative w-full block">
-                    <Image src={cat.image} alt={cat.label} className="object-cover group-hover:scale-105 transition-transform duration-500 w-full max-sm:max-h-90" />
+                  <Link href={cat.href} className="relative w-full block aspect-[4/5] overflow-hidden">
+                    <Image src={cat.image} alt={cat.label} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                     <div className="absolute bottom-6 sm:bottom-10 text-center inset-x-0 flex justify-center">
                       <h6 className="bg-white text-base font-bold text-darker uppercase w-max px-5 py-2.5"> {cat.label} </h6>
                     </div>

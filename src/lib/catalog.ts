@@ -20,18 +20,22 @@ export async function getPublicProducts(): Promise<Product[]> {
     const numericPrice = overlay.price ?? product.numericPrice;
     const variants = overlay.variants.map((variant) => ({
       label: variant.label,
-      image: variant.image,
       stock: variant.stock,
       available: variant.available,
     }));
     const usStock = overlay.variants.reduce((sum, variant) => sum + variant.usStock, 0);
+    const sizeLike = variants.length > 0 && variants.every((variant) => /^\d+$/.test(variant.label));
+    const exposeVariants =
+      product.optionLabel === "Letter" ||
+      product.optionLabel === "Style" ||
+      (product.category === "rings" && sizeLike);
 
     return {
       ...product,
       stock: overlay.stock,
       inStock: overlay.inStock && overlay.stock > 0,
       usStock,
-      variants: variants.length > 0 ? variants : product.variants,
+      variants: exposeVariants && variants.length > 0 ? variants : product.variants,
       numericPrice,
       price: money(numericPrice),
       compareAtPrice: overlay.compareAtPrice ?? product.compareAtPrice,

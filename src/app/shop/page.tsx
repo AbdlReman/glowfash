@@ -9,7 +9,7 @@ import { getPublicProducts } from "@/lib/catalog";
 export const metadata = createPageMetadata({
   title: "Shop Jewelry",
   description:
-    "Browse Glowfash jewelry: rings, earrings, necklaces, bracelets, and charms in gold, pearls, and diamond styles.",
+    "Browse Glowfash jewelry: rings, earrings, necklaces, bracelets, anklets, watches, hair accessories, and gift sets in gold-tone styles.",
   path: "/shop",
 });
 

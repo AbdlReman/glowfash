@@ -52,7 +52,10 @@ interface ProductDetailsViewProps {
 }
 
 function formatCategory(category: string) {
-  return category.charAt(0).toUpperCase() + category.slice(1);
+  return category
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
 }
 
 export default function ProductDetailsView({
@@ -63,6 +66,8 @@ export default function ProductDetailsView({
   const inStock = product.inStock && product.stock > 0;
   const variantLabels = product.variants?.map((variant) => variant.label) ?? [];
   const sizeOptions = variantLabels.length > 0 ? variantLabels : product.sizes;
+  const optionLabel = product.optionLabel ?? "Size";
+  const showSizeGuide = optionLabel !== "Letter" && optionLabel !== "Style";
 
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [selectedColor, setSelectedColor] = useState(colorHexes[0]);
@@ -202,19 +207,30 @@ export default function ProductDetailsView({
                   </span>
                 </div>
 
+                {product.shipsIn ? (
+                  <div className="flex items-center gap-3">
+                    <span className="font-semibold text-darker w-28 shrink-0">
+                      Shipping:
+                    </span>
+                    <span className="text-dark/70">{product.shipsIn}</span>
+                  </div>
+                ) : null}
+
                 <div className="flex items-start gap-3">
                   <span className="font-semibold text-darker w-28 shrink-0 pt-1.5">
-                    Size:
+                    {optionLabel}:
                   </span>
                   <div className="flex flex-col gap-2">
-                    <SizeSelector sizes={sizeOptions} value={selectedSize} onChange={setSelectedSize} />
-                    <button
-                      type="button"
-                      onClick={() => setSizeGuideOpen(true)}
-                      className="text-xs font-medium text-darker hover:text-primary transition-colors cursor-pointer self-start underline underline-offset-4"
-                    >
-                      Size Guide
-                    </button>
+                    <SizeSelector sizes={sizeOptions} value={selectedSize} onChange={setSelectedSize} label={optionLabel} />
+                    {showSizeGuide ? (
+                      <button
+                        type="button"
+                        onClick={() => setSizeGuideOpen(true)}
+                        className="text-xs font-medium text-darker hover:text-primary transition-colors cursor-pointer self-start underline underline-offset-4"
+                      >
+                        Size Guide
+                      </button>
+                    ) : null}
                   </div>
                 </div>
 
@@ -409,6 +425,7 @@ export default function ProductDetailsView({
                   Shipping & Returns
                 </p>
                 <p>
+                  {product.shipsIn ? `${product.shipsIn}. ` : ""}
                   Free standard express shipping on all orders above $200.
                   Hassle-free returns within 30 days of delivery.
                 </p>

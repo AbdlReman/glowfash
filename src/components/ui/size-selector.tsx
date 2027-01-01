@@ -10,6 +10,7 @@ export interface SizeSelectorProps {
   unavailable?: Iterable<string>;
   className?: string;
   optionClassName?: string;
+  label?: string;
 }
 
 export function SizeSelector({
@@ -19,11 +20,12 @@ export function SizeSelector({
   unavailable,
   className,
   optionClassName,
+  label = "Size",
 }: SizeSelectorProps) {
   const unavailableSet = new Set(unavailable);
 
   return (
-    <div role="radiogroup" aria-label="Size" className={cn("flex flex-wrap items-center gap-2", className)}>
+    <div role="radiogroup" aria-label={label} className={cn("flex flex-wrap items-center gap-2", className)}>
       {sizes.map((size) => {
         const isUnavailable = unavailableSet.has(size);
         const selected = value === size;
